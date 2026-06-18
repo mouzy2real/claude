@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Руслан — сертифікований незалежний аудитор в Україні. Фінансовий аудит, податковий аудит, внутрішній аудит, due diligence." />
+  <title>Руслан | Сертифікований аудитор</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231A2744'/><text x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23C9A84C'>R</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1A2744;
+      --navy2:  #213060;
+      --gold:   #C9A84C;
+      --gold-l: #e0c278;
+      --white:  #ffffff;
+      --off:    #F5F6FA;
+      --text:   #2c3e50;
+      --muted:  #6b7a99;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(26,39,68,.10);
+      --trans:  .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ─────────────────────────────── */
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 96px 0; }
+    .section--alt { background: var(--off); }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    .gold-line {
+      display: block;
+      width: 52px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-bottom: 40px;
+    }
+
+    /* ─── FADE-IN ─────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s var(--trans), transform .65s var(--trans);
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .fade-in-delay-1 { transition-delay: .1s; }
+    .fade-in-delay-2 { transition-delay: .2s; }
+    .fade-in-delay-3 { transition-delay: .3s; }
+    .fade-in-delay-4 { transition-delay: .4s; }
+
+    /* ─── NAV ─────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: transparent;
+      transition: background var(--trans), box-shadow var(--trans);
+    }
+
+    #navbar.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-weight: 400;
+      font-size: .73rem;
+      color: var(--gold-l);
+      letter-spacing: .04em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 6px;
+    }
+
+    nav ul a {
+      display: block;
+      padding: 6px 14px;
+      font-size: .87rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.78);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color var(--trans), background var(--trans);
+    }
+
+    nav ul a:hover,
+    nav ul a.active {
+      color: var(--white);
+      background: rgba(201,168,76,.15);
+    }
+
+    nav ul a.active { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+      font-weight: 600 !important;
+      padding: 7px 18px !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-l) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--trans);
+    }
+
+    /* ─── HERO ────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 40%, rgba(201,168,76,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(33,48,96,.6) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 64px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.3);
+      border-radius: 100px;
+      padding: 5px 16px 5px 5px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge-dot {
+      width: 28px; height: 28px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-badge-dot svg { width: 14px; height: 14px; fill: var(--navy); }
+
+    .hero-badge span {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--gold-l);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .hero-name {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: .04em;
+      margin-bottom: 24px;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--trans);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.3);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+      padding: 32px 28px;
+      min-width: 230px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-stat {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .hero-stat:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .hero-stat-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 4px;
+    }
+
+    /* ─── ABOUT ───────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-monogram {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9rem;
+      font-weight: 700;
+      color: rgba(201,168,76,.18);
+      letter-spacing: -.05em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-monogram::after {
+      content: 'Р';
+      position: absolute;
+      font-size: 11rem;
+      color: var(--gold);
+      opacity: .9;
+      font-family: Georgia, serif;
+    }
+
+    .about-chip {
+      position: absolute;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-chip--tl { top: -16px; left: -16px; }
+    .about-chip--br { bottom: -16px; right: -16px; }
+
+    .about-chip-icon {
+      width: 36px; height: 36px;
+      background: var(--off);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .about-chip-text { font-size: .78rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .about-chip-text span { display: block; font-weight: 400; color: var(--muted); }
+
+    .about-certs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .cert-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--off);
+      border: 1px solid #e2e6ef;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .cert-tag::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── SERVICES ────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid #e8ecf5;
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--trans);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform var(--trans);
+    }
+
+    .service-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    .service-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-desc { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+
+    .service-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .service-list li {
+      font-size: .83rem;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .service-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ─── WHY ME ──────────────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(201,168,76,.07);
+    }
+
+    .why-num {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(201,168,76,.15);
+      line-height: 1;
+      position: absolute;
+      top: 20px; right: 28px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .why-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .why-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    .why-title { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .why-desc  { font-size: .88rem; color: rgba(255,255,255,.6); line-height: 1.65; }
+
+    /* ─── PROCESS ─────────────────────────────── */
+    .process-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-track::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(12.5%);
+      right: calc(12.5%);
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,.3) 100%);
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .process-dot {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid #e8ecf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+      transition: var(--trans);
+    }
+
+    .process-step:hover .process-dot {
+      background: var(--navy);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 8px rgba(26,39,68,.08);
+    }
+
+    .process-step:hover .process-dot svg { stroke: var(--gold); }
+
+    .process-dot svg { width: 28px; height: 28px; stroke: var(--navy); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: var(--trans); }
+
+    .process-num {
+      position: absolute;
+      top: -6px; right: -6px;
+      width: 22px; height: 22px;
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .process-step-title { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .process-step-desc  { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── CONTACTS ────────────────────────────── */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid #e8ecf5;
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: var(--navy);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    .contact-label { font-size: .75rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+    .contact-value { font-size: 1rem; font-weight: 600; color: var(--navy); text-decoration: none; transition: color var(--trans); }
+    .contact-value:hover { color: var(--gold); }
+
+    /* ─── FORM ────────────────────────────────── */
+    .form-title { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: .03em;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e2e6ef;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .92rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color var(--trans), box-shadow var(--trans);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 36px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy { font-size: .82rem; color: rgba(255,255,255,.45); }
+    .footer-copy strong { color: var(--gold); }
+
+    .footer-links { display: flex; gap: 20px; }
+
+    .footer-links a {
+      font-size: .82rem;
+      color: rgba(255,255,255,.45);
+      text-decoration: none;
+      transition: color var(--trans);
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ─── MOBILE NAV ──────────────────────────── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--navy);
+      padding: 16px 24px 24px;
+      z-index: 99;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .mobile-menu.open { display: block; }
+
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-menu ul a {
+      display: block;
+      padding: 10px 14px;
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: var(--trans);
+    }
+    .mobile-menu ul a:hover { background: rgba(201,168,76,.1); color: var(--gold); }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 900px) {
+      .section { padding: 72px 0; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { display: flex; gap: 0; justify-content: space-around; min-width: 0; }
+      .hero-stat { margin-bottom: 0; padding-bottom: 0; border-bottom: none; border-right: 1px solid rgba(255,255,255,.08); padding: 0 24px; flex: 1; text-align: center; }
+      .hero-stat:last-child { border-right: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .process-track { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .process-track::before { display: none; }
+      .contacts-grid { grid-template-columns: 1fr; gap: 48px; }
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 560px) {
+      .section { padding: 56px 0; }
+      .hero-card { flex-direction: column; gap: 20px; }
+      .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); padding: 0 0 16px; text-align: left; }
+      .hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+      .process-track { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ─── NAVBAR ────────────────────────────────── -->
+  <header id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">
+          <div class="nav-logo-icon">Р</div>
+          <div class="nav-logo-text">
+            Руслан
+            <span>Сертифікований аудитор</span>
+          </div>
+        </a>
+
+        <nav>
+          <ul>
+            <li><a href="#about">Про мене</a></li>
+            <li><a href="#services">Послуги</a></li>
+            <li><a href="#why">Чому я</a></li>
+            <li><a href="#process">Процес</a></li>
+            <li><a href="#contacts" class="nav-cta">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <button class="hamburger" id="hamburger" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about"    onclick="closeMobile()">Про мене</a></li>
+      <li><a href="#services" onclick="closeMobile()">Послуги</a></li>
+      <li><a href="#why"      onclick="closeMobile()">Чому я</a></li>
+      <li><a href="#process"  onclick="closeMobile()">Процес</a></li>
+      <li><a href="#contacts" onclick="closeMobile()">Контакти</a></li>
+    </ul>
+  </div>
+
+  <!-- ─── HERO ──────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge fade-in">
+            <div class="hero-badge-dot">
+              <svg viewBox="0 0 14 14"><path d="M7 1l1.5 3 3.5.5-2.5 2.5.5 3.5L7 9l-3 1.5.5-3.5L2 4.5l3.5-.5z"/></svg>
+            </div>
+            <span>Незалежний аудитор · Україна</span>
+          </div>
+
+          <h1 class="hero-name fade-in fade-in-delay-1">Руслан<br>Марченко</h1>
+          <p class="hero-title fade-in fade-in-delay-2">Сертифікований аудитор</p>
+          <p class="hero-tagline fade-in fade-in-delay-3">
+            Точний аудит. Незалежна думка. Конфіденційність гарантована — ви отримуєте об'єктивну оцінку фінансового стану вашого бізнесу без зайвих ризиків.
+          </p>
+
+          <div class="hero-actions fade-in fade-in-delay-4">
+            <a href="#contacts" class="btn btn-primary">Замовити аудит</a>
+            <a href="#services" class="btn btn-outline">Переглянути послуги</a>
+          </div>
+        </div>
+
+        <div class="hero-card fade-in fade-in-delay-2">
+          <div class="hero-stat">
+            <div class="hero-stat-num">10+</div>
+            <div class="hero-stat-label">Років досвіду</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">150+</div>
+            <div class="hero-stat-label">Виконаних перевірок</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">Конфіденційність</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────── -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual fade-in">
+          <div class="about-monogram"></div>
+          <div class="about-chip about-chip--tl">
+            <div class="about-chip-icon">🎓</div>
+            <div class="about-chip-text">
+              ACCA · CIA
+              <span>Міжнародні сертифікати</span>
+            </div>
+          </div>
+          <div class="about-chip about-chip--br">
+            <div class="about-chip-icon">🇺🇦</div>
+            <div class="about-chip-text">
+              АПУ
+              <span>Аудиторська палата України</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-label fade-in">Про мене</span>
+          <h2 class="section-title fade-in">Досвід, якому<br>можна довіряти</h2>
+          <span class="gold-line fade-in"></span>
+
+          <p class="fade-in" style="color:var(--muted); margin-bottom:18px;">
+            Понад 10 років я надаю незалежні аудиторські послуги підприємствам малого та середнього бізнесу, а також великим корпораціям по всій Україні. Моя практика охоплює промисловість, торгівлю, будівництво та IT-сектор.
+          </p>
+          <p class="fade-in" style="color:var(--muted); margin-bottom:32px;">
+            Як незалежний аудитор я не маю конфлікту інтересів — ви отримуєте чесну картину фінансового становища без прикрас. Суворе дотримання стандартів МСА та законодавства України.
+          </p>
+
+          <div class="about-certs fade-in">
+            <span class="cert-tag">ACCA</span>
+            <span class="cert-tag">CIA (IIA)</span>
+            <span class="cert-tag">Сертифікат АПУ</span>
+            <span class="cert-tag">МСА / МСФЗ</span>
+            <span class="cert-tag">ПКУ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ──────────────────────────────── -->
+  <section id="services" class="section section--alt">
+    <div class="container">
+      <span class="section-label fade-in">Послуги</span>
+      <h2 class="section-title fade-in">Що я пропоную</h2>
+      <p class="section-subtitle fade-in">Повний спектр аудиторських та консультаційних послуг для вашого бізнесу</p>
+
+      <div class="services-grid">
+
+        <!-- 1 -->
+        <div class="service-card fade-in">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/></svg>
+          </div>
+          <div class="service-title">Фінансовий аудит</div>
+          <div class="service-desc">
+            Незалежна перевірка фінансової звітності відповідно до МСА. Підтвердження достовірності балансу, звіту про фінансові результати та грошових потоків.
+          </div>
+          <ul class="service-list">
+            <li>Обов'язковий та добровільний аудит</li>
+            <li>Перевірка за МСФЗ та П(С)БО</li>
+            <li>Аудит консолідованої звітності</li>
+            <li>Підготовка аудиторського висновку</li>
+          </ul>
+        </div>
+
+        <!-- 2 -->
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="service-title">Податковий аудит</div>
+          <div class="service-desc">
+            Перевірка правильності нарахування та сплати податків і зборів. Виявлення ризиків та можливостей для оптимізації податкового навантаження.
+          </div>
+          <ul class="service-list">
+            <li>ПДВ, податок на прибуток, ПДФО, ЄСВ</li>
+            <li>Аналіз первинної документації</li>
+            <li>Оцінка ризиків перевірок ДПС</li>
+            <li>Рекомендації щодо усунення порушень</li>
+          </ul>
+        </div>
+
+        <!-- 3 -->
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="service-title">Внутрішній аудит</div>
+          <div class="service-desc">
+            Оцінка ефективності систем внутрішнього контролю, управління ризиками та корпоративного управління для підвищення операційної ефективності.
+          </div>
+          <ul class="service-list">
+            <li>Аудит бізнес-процесів</li>
+            <li>Перевірка системи внутрішнього контролю</li>
+            <li>Оцінка ризиків і комплаєнс</li>
+            <li>Розробка рекомендацій та KPI</li>
+          </ul>
+        </div>
+
+        <!-- 4 -->
+        <div class="service-card fade-in fade-in-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </div>
+          <div class="service-title">Due Diligence</div>
+          <div class="service-desc">
+            Комплексна перевірка бізнесу перед придбанням, злиттям або залученням інвестицій. Повна картина фінансового, юридичного та операційного стану компанії.
+          </div>
+          <ul class="service-list">
+            <li>Фінансовий та податковий due diligence</li>
+            <li>Аналіз активів і зобов'язань</li>
+            <li>Виявлення прихованих ризиків</li>
+            <li>Звіт для інвесторів та покупців</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY ME ─────────────────────────────────── -->
+  <section id="why" class="section">
+    <div class="container">
+      <span class="section-label fade-in">Чому я</span>
+      <h2 class="section-title fade-in">4 причини обрати<br>незалежного аудитора</h2>
+      <span class="gold-line fade-in"></span>
+
+      <div class="why-grid">
+
+        <div class="why-card fade-in">
+          <div class="why-num">01</div>
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="why-title">Повна незалежність</div>
+          <div class="why-desc">Я не пов'язаний з аудиторськими мережами та корпоративними структурами. Жодного конфлікту інтересів — тільки ваші інтереси та об'єктивна оцінка.</div>
+        </div>
+
+        <div class="why-card fade-in fade-in-delay-1">
+          <div class="why-num">02</div>
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="why-title">Точність і методичність</div>
+          <div class="why-desc">Перевіряю кожну цифру. Використовую сучасні аудиторські процедури та програмне забезпечення для виявлення навіть найменших невідповідностей у звітності.</div>
+        </div>
+
+        <div class="why-card fade-in fade-in-delay-2">
+          <div class="why-num">03</div>
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="why-title">Суворий NDA</div>
+          <div class="why-desc">Вся інформація, що стає відома під час аудиту, захищена угодою про нерозголошення. Ваші фінансові дані не потраплять до третіх осіб.</div>
+        </div>
+
+        <div class="why-card fade-in fade-in-delay-3">
+          <div class="why-num">04</div>
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="why-title">Дотримання строків</div>
+          <div class="why-desc">Фіксовані дедлайни прописані в договорі. Ви завжди знаєте, коли отримаєте звіт — жодних затримок, жодних сюрпризів у кінці кварталу.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ────────────────────────────────── -->
+  <section id="process" class="section section--alt">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:64px;">
+        <span class="section-label fade-in">Процес</span>
+        <h2 class="section-title fade-in" style="margin-bottom:0;">Як ми працюємо разом</h2>
+      </div>
+
+      <div class="process-track">
+
+        <div class="process-step fade-in">
+          <div class="process-dot">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div class="process-num">1</div>
+          </div>
+          <div class="process-step-title">Заявка</div>
+          <div class="process-step-desc">Ви надсилаєте запит через форму, електронну пошту або Telegram. Відповідаю протягом 24 годин.</div>
+        </div>
+
+        <div class="process-step fade-in fade-in-delay-1">
+          <div class="process-dot">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <div class="process-num">2</div>
+          </div>
+          <div class="process-step-title">Договір</div>
+          <div class="process-step-desc">Обговорюємо обсяг та строки. Підписуємо договір і NDA. Визначаємо перелік необхідних документів.</div>
+        </div>
+
+        <div class="process-step fade-in fade-in-delay-2">
+          <div class="process-dot">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div class="process-num">3</div>
+          </div>
+          <div class="process-step-title">Аудит</div>
+          <div class="process-step-desc">Проводжу перевірку відповідно до плану. За потреби — виїзд на підприємство або робота дистанційно.</div>
+        </div>
+
+        <div class="process-step fade-in fade-in-delay-3">
+          <div class="process-dot">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <div class="process-num">4</div>
+          </div>
+          <div class="process-step-title">Звіт</div>
+          <div class="process-step-desc">Надаю детальний аудиторський висновок з коментарями та практичними рекомендаціями. Відповідаю на всі питання.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACTS ───────────────────────────────── -->
+  <section id="contacts" class="section">
+    <div class="container">
+      <span class="section-label fade-in">Контакти</span>
+      <h2 class="section-title fade-in">Зв'яжіться зі мною</h2>
+      <p class="section-subtitle fade-in">Готовий відповісти на ваші питання та обговорити деталі співпраці</p>
+
+      <div class="contacts-grid">
+
+        <div class="fade-in">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l1.42-1.42a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Телефон</div>
+              <a href="tel:+380000000000" class="contact-value">+38 (000) 000-00-00</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <a href="mailto:audit@example.com" class="contact-value">audit@example.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Telegram</div>
+              <a href="https://t.me/ruslan_auditor" class="contact-value">@ruslan_auditor</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Місто</div>
+              <span class="contact-value" style="cursor:default;">Київ, Україна</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-in fade-in-delay-1">
+          <div class="form-title">Надіслати запит</div>
+          <form action="mailto:audit@example.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Ваше ім'я *</label>
+                <input type="text" id="name" name="name" placeholder="Іван Петренко" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+38 (___) ___-__-__" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="ivan@company.ua" required />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Тип послуги</label>
+              <select id="service" name="service">
+                <option value="">Оберіть послугу...</option>
+                <option>Фінансовий аудит</option>
+                <option>Податковий аудит</option>
+                <option>Внутрішній аудит</option>
+                <option>Due Diligence</option>
+                <option>Інше</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Повідомлення *</label>
+              <textarea id="message" name="message" placeholder="Опишіть ваш запит: розмір компанії, галузь, бажані строки..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">Надіслати запит</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy">
+          © 2024 <strong>Руслан Марченко</strong> — Незалежний аудитор. Усі права захищені.
+        </p>
+        <div class="footer-links">
+          <a href="#about">Про мене</a>
+          <a href="#services">Послуги</a>
+          <a href="#contacts">Контакти</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JS ────────────────────────────────────── -->
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+    }
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Hero elements — visible immediately
+    document.querySelectorAll('#hero .fade-in').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav ul a');
+
+    function setActive() {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        const href = a.getAttribute('href').replace('#','');
+        a.classList.toggle('active', href === current);
+      });
+    }
+
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  </script>
+</body>
+</html>
